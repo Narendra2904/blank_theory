@@ -37,16 +37,16 @@ function loadDotEnv(envPath) {
 
 loadDotEnv(join(ROOT, ".env"));
 
-const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "enquiry.blanktheory@gmail.com";
-const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
-const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
-const SMTP_USER = process.env.SMTP_USER || CONTACT_TO_EMAIL;
-const SMTP_PASS = process.env.SMTP_PASS || "";
-const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || SMTP_USER;
-const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
-const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
-const BREVO_API_KEY = process.env.BREVO_API_KEY || "";
-const EMAIL_WEBHOOK_URL = process.env.EMAIL_WEBHOOK_URL || "";
+const CONTACT_TO_EMAIL = (process.env.CONTACT_TO_EMAIL || "enquiry.blanktheory@gmail.com").trim();
+const SMTP_HOST = (process.env.SMTP_HOST || "smtp.gmail.com").trim();
+const SMTP_PORT = Number((process.env.SMTP_PORT || "465").trim());
+const SMTP_USER = (process.env.SMTP_USER || CONTACT_TO_EMAIL).trim();
+const SMTP_PASS = (process.env.SMTP_PASS || "").trim();
+const CONTACT_FROM_EMAIL = (process.env.CONTACT_FROM_EMAIL || SMTP_USER).trim();
+const RESEND_API_KEY = (process.env.RESEND_API_KEY || "").trim();
+const RESEND_FROM_EMAIL = (process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev").trim();
+const BREVO_API_KEY = (process.env.BREVO_API_KEY || "").trim();
+const EMAIL_WEBHOOK_URL = (process.env.EMAIL_WEBHOOK_URL || "").trim();
 
 let mailTransporter = null;
 function getTransporter() {
@@ -68,8 +68,16 @@ function getTransporter() {
   return mailTransporter;
 }
 
+function activeEmailProvider() {
+  if (RESEND_API_KEY) return "resend";
+  if (BREVO_API_KEY) return "brevo";
+  if (EMAIL_WEBHOOK_URL) return "webhook";
+  if (SMTP_PASS) return "smtp";
+  return "none";
+}
+
 function hasEmailProvider() {
-  return Boolean(RESEND_API_KEY || BREVO_API_KEY || EMAIL_WEBHOOK_URL || SMTP_PASS);
+  return activeEmailProvider() !== "none";
 }
 
 /** Send inquiry via HTTPS API (port 443, works on Render free tier) or SMTP fallback. */
@@ -315,12 +323,25 @@ const server = http.createServer(async (req, res) => {
       console.log(`[Blank Theory Inquiry] Email sent via ${provider} to ${CONTACT_TO_EMAIL}`);
       sendJson(res, 200, { ok: true, message: "Inquiry received." });
     } catch (err) {
-      console.error("[Blank Theory Inquiry] Email send failed:", err);
+      const provider = activeEmailProvider();
+      const reason = String(err?.message || err?.code || "Unknown error");
+      console.error(`[Blank Theory Inquiry] Email send failed (${provider}):`, err);
       sendJson(res, 500, {
         ok: false,
+        provider,
+        reason,
         error: `Could not send email right now. Please email ${CONTACT_TO_EMAIL} directly.`,
       });
     }
+    return;
+  }
+
+  if (req.method === "GET" && pathname === "/api/health") {
+    sendJson(res, 200, {
+      ok: true,
+      provider: activeEmailProvider(),
+      to: CONTACT_TO_EMAIL,
+    });
     return;
   }
 

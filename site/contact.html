@@ -292,6 +292,7 @@
             status.style.color = "inherit";
             form.reset();
           } else {
+            console.error("Contact API error:", res.status, data);
             status.textContent = (data && data.error) ? data.error : "Please email enquiry.blanktheory@gmail.com directly.";
           }
         } catch(err) {
