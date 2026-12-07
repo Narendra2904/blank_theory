@@ -43,6 +43,10 @@ const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
 const SMTP_USER = process.env.SMTP_USER || CONTACT_TO_EMAIL;
 const SMTP_PASS = process.env.SMTP_PASS || "";
 const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || SMTP_USER;
+const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
+const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+const BREVO_API_KEY = process.env.BREVO_API_KEY || "";
+const EMAIL_WEBHOOK_URL = process.env.EMAIL_WEBHOOK_URL || "";
 
 let mailTransporter = null;
 function getTransporter() {
@@ -52,6 +56,9 @@ function getTransporter() {
       host: SMTP_HOST,
       port: SMTP_PORT,
       secure: SMTP_PORT === 465,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
       auth: {
         user: SMTP_USER,
         pass: SMTP_PASS,
@@ -59,6 +66,88 @@ function getTransporter() {
     });
   }
   return mailTransporter;
+}
+
+function hasEmailProvider() {
+  return Boolean(RESEND_API_KEY || BREVO_API_KEY || EMAIL_WEBHOOK_URL || SMTP_PASS);
+}
+
+/** Send inquiry via HTTPS API (port 443, works on Render free tier) or SMTP fallback. */
+async function sendInquiryEmail({ name, email, service, budget, brief, subject, text, html }) {
+  if (RESEND_API_KEY) {
+    const resp = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+        "User-Agent": "blank-theory-studio/1.0",
+      },
+      body: JSON.stringify({
+        from: `Blank Theory Inquiry <${RESEND_FROM_EMAIL}>`,
+        to: [CONTACT_TO_EMAIL],
+        reply_to: [email],
+        subject,
+        text,
+        html,
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!resp.ok) {
+      const errText = await resp.text();
+      throw new Error(`Resend API error ${resp.status}: ${errText}`);
+    }
+    return "resend";
+  }
+
+  if (BREVO_API_KEY) {
+    const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": BREVO_API_KEY,
+        "Content-Type": "application/json",
+        "User-Agent": "blank-theory-studio/1.0",
+      },
+      body: JSON.stringify({
+        sender: { name: "Blank Theory Inquiry", email: CONTACT_FROM_EMAIL },
+        to: [{ email: CONTACT_TO_EMAIL }],
+        replyTo: { email, name },
+        subject,
+        textContent: text,
+        htmlContent: html,
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!resp.ok) {
+      const errText = await resp.text();
+      throw new Error(`Brevo API error ${resp.status}: ${errText}`);
+    }
+    return "brevo";
+  }
+
+  if (EMAIL_WEBHOOK_URL) {
+    const resp = await fetch(EMAIL_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ to: CONTACT_TO_EMAIL, name, email, service, budget, brief, subject, text, html }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!resp.ok) {
+      const errText = await resp.text();
+      throw new Error(`Webhook error ${resp.status}: ${errText}`);
+    }
+    return "webhook";
+  }
+
+  const transporter = getTransporter();
+  await transporter.sendMail({
+    from: `"Blank Theory Inquiry" <${CONTACT_FROM_EMAIL}>`,
+    to: CONTACT_TO_EMAIL,
+    replyTo: `"${name.replaceAll('"', "")}" <${email}>`,
+    subject,
+    text,
+    html,
+  });
+  return "smtp";
 }
 
 function sanitizeHeaderValue(value) {
@@ -177,9 +266,8 @@ const server = http.createServer(async (req, res) => {
 
     console.log("[Blank Theory Inquiry]", { name, email, service, budget, brief });
 
-    const transporter = getTransporter();
-    if (!transporter) {
-      console.error("[Blank Theory Inquiry] SMTP_PASS is not configured; email was not sent.");
+    if (!hasEmailProvider()) {
+      console.error("[Blank Theory Inquiry] No email provider configured (set RESEND_API_KEY, BREVO_API_KEY, EMAIL_WEBHOOK_URL, or SMTP_PASS).");
       sendJson(res, 503, {
         ok: false,
         error: `Email delivery is not configured yet. Please email ${CONTACT_TO_EMAIL} directly.`,
@@ -187,6 +275,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    const subject = `New Project Inquiry from ${name} — ${service}`;
     const textLines = [
       "New Project Inquiry from Blank Theory website",
       "",
@@ -213,17 +302,20 @@ const server = http.createServer(async (req, res) => {
     `;
 
     try {
-      await transporter.sendMail({
-        from: `"Blank Theory Inquiry" <${CONTACT_FROM_EMAIL}>`,
-        to: CONTACT_TO_EMAIL,
-        replyTo: `"${name.replaceAll('"', "")}" <${email}>`,
-        subject: `New Project Inquiry from ${name} — ${service}`,
+      const provider = await sendInquiryEmail({
+        name,
+        email,
+        service,
+        budget,
+        brief,
+        subject,
         text: textLines.join("\n"),
         html: htmlBody,
       });
+      console.log(`[Blank Theory Inquiry] Email sent via ${provider} to ${CONTACT_TO_EMAIL}`);
       sendJson(res, 200, { ok: true, message: "Inquiry received." });
     } catch (err) {
-      console.error("[Blank Theory Inquiry] SMTP send failed:", err);
+      console.error("[Blank Theory Inquiry] Email send failed:", err);
       sendJson(res, 500, {
         ok: false,
         error: `Could not send email right now. Please email ${CONTACT_TO_EMAIL} directly.`,

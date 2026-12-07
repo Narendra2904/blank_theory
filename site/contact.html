@@ -276,13 +276,17 @@
           budget: budgetEl ? budgetEl.value : "",
           brief: document.getElementById("c-brief").value.trim()
         };
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timer = controller ? setTimeout(function(){ controller.abort(); }, 25000) : null;
         try {
           var res = await fetch("/api/contact", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
           });
-          var data = await res.json();
+          var data = {};
+          try { data = await res.json(); } catch(_) {}
           if (res.ok && data.ok) {
             status.textContent = "Inquiry received! We'll reply within 24 hours.";
             status.style.color = "inherit";
@@ -293,6 +297,7 @@
         } catch(err) {
           status.textContent = "Could not send right now — please email enquiry.blanktheory@gmail.com.";
         } finally {
+          if (timer) clearTimeout(timer);
           btn.disabled = false;
           btn.textContent = "Send Project Inquiry →";
         }

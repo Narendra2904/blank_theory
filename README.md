@@ -14,7 +14,7 @@ Official portfolio and client inquiry website for **Blank Theory** — a graphic
 - **Node.js Static & API Server (`server.mjs`)**:
   - Serves extracted JavaScript chunks from `scripts/` and HTML/static assets from `site/`.
   - Resolves `/_next/image?url=...` locally from `site/`.
-  - Handles `POST /api/contact` using **Nodemailer** over SMTP to email project inquiries directly to `enquiry.blanktheory@gmail.com`.
+  - Handles `POST /api/contact` using **Resend / Brevo / Webhook HTTPS API** (for cloud free tiers like Render) or **Nodemailer SMTP** (for local or paid Node hosts) to email project inquiries directly to `enquiry.blanktheory@gmail.com`.
 - **Social Links**: Integrated Behance profile (`https://www.behance.net/sushantchityal`) across navigation, overlays, and footers.
 
 ## Project Structure
@@ -81,12 +81,16 @@ Official portfolio and client inquiry website for **Blank Theory** — a graphic
 | --- | --- | --- |
 | `PORT` | `4173` | HTTP port the server listens on |
 | `HOST` | `0.0.0.0` | Network interface to bind |
+| `RESEND_API_KEY` | *(recommended on Render free tier)* | Resend HTTPS API key (uses port 443, never blocked on Render) |
+| `RESEND_FROM_EMAIL` | `onboarding@resend.dev` | Sender address for Resend (`onboarding@resend.dev` sends to your Resend account email) |
+| `BREVO_API_KEY` | *(optional)* | Brevo HTTPS API key (alternative to Resend over port 443) |
+| `EMAIL_WEBHOOK_URL` | *(optional)* | Custom HTTPS webhook URL (e.g., Google Apps Script Web App) |
 | `SMTP_HOST` | `smtp.gmail.com` | Outgoing SMTP server hostname |
 | `SMTP_PORT` | `465` | SMTP port (`465` uses TLS/SSL, `587` uses STARTTLS) |
 | `SMTP_USER` | `enquiry.blanktheory@gmail.com` | SMTP login username |
-| `SMTP_PASS` | *(required)* | SMTP password or Gmail App Password |
+| `SMTP_PASS` | *(required if using SMTP)* | SMTP password or Gmail App Password (blocked on Render Free tier) |
 | `CONTACT_TO_EMAIL` | `enquiry.blanktheory@gmail.com` | Recipient email address for inquiries |
-| `CONTACT_FROM_EMAIL` | `SMTP_USER` | Sender address shown in `From` header |
+| `CONTACT_FROM_EMAIL` | `SMTP_USER` | Sender address shown in `From` header for SMTP/Brevo |
 
 ## API Endpoints
 
@@ -99,13 +103,19 @@ Official portfolio and client inquiry website for **Blank Theory** — a graphic
 Because this project uses a persistent Node.js server (`node server.mjs`) with **Nodemailer SMTP** (`POST /api/contact`), deploy it to a **Node.js hosting platform** (not a static-only host like GitHub Pages):
 
 ### Recommended: Render (Free / Low-cost Node Web Service)
-1. Push your code to GitHub (`https://github.com/Narendra2904/blank_theory`).
-2. Create a new **Web Service** on [Render](https://render.com) connected to your repository.
-3. Configure:
+> **Important for Render Free Tier:** Render blocks outbound SMTP ports `25`, `465`, and `587` on Free web services, so `SMTP_PASS` (Gmail SMTP) will time out on the free tier. Use `RESEND_API_KEY` (HTTPS port `443`) on Render Free Tier instead!
+
+1. Create a free account at [resend.com](https://resend.com) using `enquiry.blanktheory@gmail.com`, then create an API key.
+2. Push your code to GitHub (`https://github.com/Narendra2904/blank_theory`).
+3. Create a new **Web Service** on [Render](https://render.com) connected to your repository.
+4. Configure:
    - **Runtime**: `Node`
    - **Build Command**: `npm install`
    - **Start Command**: `npm start`
-4. Add your environment variables (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) in the Render **Environment** tab. *(Note: Render free tier spins down after inactivity and takes ~30–50s to wake on the first request; paid instances stay always-on.)*
+5. Add these environment variables in the Render **Environment** tab:
+   - `RESEND_API_KEY` = `re_...` (your Resend API key)
+   - `CONTACT_TO_EMAIL` = `enquiry.blanktheory@gmail.com`
+   *(Remove `SMTP_PASS` or leave it unset when using `RESEND_API_KEY`. On a paid Render plan, Gmail `SMTP_PASS` works too.)*
 
 ### Alternative: Railway or Fly.io
 - **Railway**: Connect the GitHub repo, set the same environment variables, and Railway automatically runs `npm install` + `npm start`.
