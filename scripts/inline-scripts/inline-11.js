@@ -1,0 +1,1 @@
+self.__next_f.push([1,"5:I[9766,[],\"\"]\n6:I[98924,[],\"\"]\n7:I[52619,[\"2619\",\"static/chunks/2619-04bc32f026a0d946.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga\",\"4345\",\"static/chunks/app/not-found-36bc7f855c4fc586.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga\"],\"\"]\n"])

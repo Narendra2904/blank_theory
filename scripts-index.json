@@ -1,0 +1,308 @@
+[
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/1510-5c6cd09e132b835d.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/1510-5c6cd09e132b835d.js",
+    "bytes": 20833,
+    "sha256": "9d567bd41ee673a5219666ac431799defbb06f83703844c77c822503bea6cc72"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-01.js",
+    "bytes": 50,
+    "sha256": "2fd2a4f62020bcea3817eb4db97faf036d1e6f79e691d5603b72ee9f99b41ca1"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-02.js",
+    "bytes": 882,
+    "sha256": "5bb19f069ae0e1b2cf8c8dd11a424698939d8272e5a691215f85d22ee726d375"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-03.js",
+    "bytes": 952,
+    "sha256": "46c6d11349d36e4d414a55cda8ceb3f96dc184e0ffc480e0c413bd44f4ba05ec"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/5366.3ef5e78cee6e5b02.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/5366.3ef5e78cee6e5b02.js",
+    "bytes": 36509,
+    "sha256": "df94671e458da08a498664b6ff0db1fbab32ae662e1cac9eca765cd89d0fbce2"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/webpack-260a7c6b510e6d1e.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/webpack-260a7c6b510e6d1e.js",
+    "bytes": 4303,
+    "sha256": "52ec2d3dc3eef7b27ffb92c36fed6d8d40e89e2f01d635f21792114e6e670e53"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/app/(others)/layout-f38782fa77911b97.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/app/(others)/layout-f38782fa77911b97.js",
+    "bytes": 196,
+    "sha256": "4eaa99917667277b2a6b1f86dc19bafc98dae450d3d040150ac9f2cd1fe87434"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/main-app-b7ac91ae224968d9.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/main-app-b7ac91ae224968d9.js",
+    "bytes": 572,
+    "sha256": "081da4c60742c182eab35c4348553597e464242c3fea2e19da2ef1d4485f011a"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/c15bf2b0-1894ff94ed039d0f.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/c15bf2b0-1894ff94ed039d0f.js",
+    "bytes": 51343,
+    "sha256": "7a9ce3c95a48df84d00cb55ebd206fd625d5f40cc01d8de6dba795a0e156c072"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-04.js",
+    "bytes": 527,
+    "sha256": "9f8eaf3f0496b8c0b45bbd37a41a1f226bfcd99dbac68e0b5f29afd04f5c68f9"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-05.js",
+    "bytes": 2298,
+    "sha256": "36d530b9025918fa3410d901a6a19ad59a795728ae3e0940d78cf52d93820d6c"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-06.js",
+    "bytes": 74,
+    "sha256": "43a957865fb5d9635e81ea86dd45f61ce1925fa7e0614a02dab1450c31ba5bdc"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/7605-e8c59d9d93203c75.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/7605-e8c59d9d93203c75.js",
+    "bytes": 18735,
+    "sha256": "60c2efc9fc3728c21357f2abfaad98ce6e4b6b4efc33f6fea44f7cf1bdfa5ddf"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/8751-486e961ed825bfe1.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/8751-486e961ed825bfe1.js",
+    "bytes": 121907,
+    "sha256": "a25cac48d9d585d5797eae8a5633156396d0a09a4e430d0685fdc2489f6196cb"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-07.js",
+    "bytes": 963,
+    "sha256": "7aa2ddbd7d02ec3330b53b62600677f694eed2bf0bc1a3591727176eb8a3d652"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/5320-8cc2312092316d15.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/5320-8cc2312092316d15.js",
+    "bytes": 15164,
+    "sha256": "cff70cf6a9b38f95030df465ea4b98664ce1a15d9adfb2d14d86c1c3472f70c3"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-08.js",
+    "bytes": 951,
+    "sha256": "db3c60b04bceb403c0f820c0c646b36b60479b1da8a1d1843d0ec2006851108a"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/1098-b54c1b15be69906d.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/1098-b54c1b15be69906d.js",
+    "bytes": 23103,
+    "sha256": "1b9559f80fe6941e8b7aa9ee722a6673b22f8e5a41a111ca56eb55577813bfb9"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+    "bytes": 173025,
+    "sha256": "5421e13a91a9389517b66179f3b4b5eaa0d95245438066d4d7b19ac30aeb809b"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/8301-85c96d2d39b26725.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/8301-85c96d2d39b26725.js",
+    "bytes": 9023,
+    "sha256": "ce112d5971d6eace34377da825029448ab6ee689a7065e7ceea02aca9022839d"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/1255-1d18c14758b131ee.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/1255-1d18c14758b131ee.js",
+    "bytes": 173288,
+    "sha256": "678f12b11f0406d6b06eaf4fe80423d764e4c774afec8fa6234f2e6c2662140b"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-09.js",
+    "bytes": 951,
+    "sha256": "2c94598cc5642779e04373ae046e771939c3d21cfa8d1b6b2025b915a3108cba"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/8720-c9ee040177c11cae.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/8720-c9ee040177c11cae.js",
+    "bytes": 33955,
+    "sha256": "5c5e3504935a574ca8219d40d3860ca39e02ac7e68b07024f6749f9aeac3826b"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-10.js",
+    "bytes": 47,
+    "sha256": "55508b59cdb63efcf79eaad48af683824a043097f9711578c153d9dd6d22b5b6"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/4908-58e2f630d072a870.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/4908-58e2f630d072a870.js",
+    "bytes": 11050,
+    "sha256": "13c3c51a3763dbc7d1825813a405d6ad0daf96df6fd882b6bf7dd167595fd921"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/6604-0f4345dd7e8289a7.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/6604-0f4345dd7e8289a7.js",
+    "bytes": 17300,
+    "sha256": "abb155c19516d8ac88e49fa958546e5fb46fd7c04241ad322aa78373f08a18a7"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/app/not-found-36bc7f855c4fc586.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/app/not-found-36bc7f855c4fc586.js",
+    "bytes": 201,
+    "sha256": "11371e81a0401718edbeebb35b3296844f0d17d07b582215f1455d7752c57642"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/9933-54bdd053e53a5ac8.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/9933-54bdd053e53a5ac8.js",
+    "bytes": 18470,
+    "sha256": "cf7c35107fd0d0cfd41bd91baac52fbd56bd30b51be04732e82977210629ce8a"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-11.js",
+    "bytes": 271,
+    "sha256": "a27964501fa217d8938f10b4e4125a989929b1ed33491759da6a1532de38d38b"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-12.js",
+    "bytes": 770,
+    "sha256": "629dbda5c32e17b3b0d8807ea83043fa89789e393cfd2e374f3923e1e75dd5b4"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/3659-6cf423f485cf1dc5.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/3659-6cf423f485cf1dc5.js",
+    "bytes": 34307,
+    "sha256": "502c33e95c1642be9c9fa91c878da0a5aba2a3e1933f02d6f62c819e8d65b769"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-13.js",
+    "bytes": 187,
+    "sha256": "5673548df320475d139623957c82cf8e03d7efbe4d5b04373b5c4c9e0a28d81d"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-14.js",
+    "bytes": 954,
+    "sha256": "bf2d2b5c74a061db047027b500c9e3a21fee1eb5b3bd12dd2fb2ce93aff99d68"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-15.js",
+    "bytes": 43,
+    "sha256": "3814cddd18b2095e01abb745a99e5ada90178e709c09879324c3b623f2d829ea"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/4909-5b84ef3be4b6f0dd.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/4909-5b84ef3be4b6f0dd.js",
+    "bytes": 25350,
+    "sha256": "54d15f10e621bdf362961c4e758fc5e1f4b92a501c671e6d87c1b107de5c6ec1"
+  },
+  {
+    "url": "https://dzinrstudio.com/_vercel/speed-insights/script.js",
+    "path": "scripts/_vercel/speed-insights/script.js",
+    "bytes": 20277,
+    "sha256": "d1078cb677b3fc0af4e16605de483fc5c53f5747441117c8a8929d9b82ab0e01"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/app/(main)/page-66ed8cec7fb10274.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/app/(main)/page-66ed8cec7fb10274.js",
+    "bytes": 46396,
+    "sha256": "39116918d86ceeda84db33dee00435c7ff13cbe31423f5c2c3ec8a1fc86bcbc7"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/app/layout-07200d7d196090bf.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/app/layout-07200d7d196090bf.js",
+    "bytes": 19922,
+    "sha256": "f7ad808af5ab252bef89aface9b60386e8001b2f8b49c9f9d6256e53dc1cc4c1"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-16.js",
+    "bytes": 1314,
+    "sha256": "6a9df0cef2af57901fe8c24411acc9676dafe6d8059e692deaa21f48a7339459"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/2619-04bc32f026a0d946.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/2619-04bc32f026a0d946.js",
+    "bytes": 8564,
+    "sha256": "a9b6c2213ea787a015c0169d198b4a90d7a44a0cc17abb0d132e8362d3016ced"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-17.js",
+    "bytes": 958,
+    "sha256": "141843348d57c6a769f354354f854c18943a669efc573c930f00a4eb3742bb4f"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-18.js",
+    "bytes": 1293,
+    "sha256": "461ca3f7d57ae290c9132e7ade2d91c191f5403d3bd38bc57f7344f0bd3b682a"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-19.js",
+    "bytes": 958,
+    "sha256": "258bd2796be194dd197a3d7a1c57aea31811144abdb954220319aafef611cf8c"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/2302-b11231a41023c6ee.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/2302-b11231a41023c6ee.js",
+    "bytes": 9071,
+    "sha256": "9ebcc360193e8fe4a695e2f3df029e8c5e55f4291f44e46771ea1aafadce16f2"
+  },
+  {
+    "url": "https://dzinrstudio.com/_vercel/insights/script.js",
+    "path": "scripts/_vercel/insights/script.js",
+    "bytes": 4518,
+    "sha256": "ff99d37b7bef6369731037824f61d0f8007c38e0272bac56fe370ad69914e358"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/5178-80c89353f301ecf8.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/5178-80c89353f301ecf8.js",
+    "bytes": 8350,
+    "sha256": "f29087c2c6b51358fba1fd5dc1d286ac25e46d463b4d523f094e1cf489fbdfad"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-20.js",
+    "bytes": 463,
+    "sha256": "58a326d0d57d05d92218e63709a203e004ff105aff681369247760deb7b8da63"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-21.js",
+    "bytes": 5535,
+    "sha256": "96ea9d8957c665928e54f1acd736931fdf2264a87b848559e7d53f410a3d44b4"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/4430-1073c0c0be9bef18.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/4430-1073c0c0be9bef18.js",
+    "bytes": 198787,
+    "sha256": "dda88cfe6767de7d0e51d1337603e72797fe81cb6ab8193bc7065af5894bbcec"
+  },
+  {
+    "url": "https://dzinrstudio.com/_next/static/chunks/app/(main)/layout-8753cd130a0202d6.js?dpl=dpl_ZCbucs762WzafD4hg9R6b4M1zQga",
+    "path": "scripts/_next/static/chunks/app/(main)/layout-8753cd130a0202d6.js",
+    "bytes": 1152,
+    "sha256": "84f807fff218a044e317b5f30c27f993c461285278542666297a191da56fc6a8"
+  },
+  {
+    "url": "https://dzinrstudio.com/",
+    "path": "scripts/inline-scripts/inline-22.js",
+    "bytes": 945,
+    "sha256": "29de19266029676da464b9332a30097a5bdb0bf3b2c432a88a1c5b158f11d1da"
+  }
+]
